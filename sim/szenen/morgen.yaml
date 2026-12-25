@@ -1,0 +1,10 @@
+# Morgen (Kapitel 25): Michael steht frontal vor der Kinect und macht zehn Kniebeugen.
+name: Morgen
+dauer: 27
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.4, rechts: 2.6, tiefe: 5.5, hoehe: 2.6}
+personen:
+  - name: michael
+    keys:
+      - {t: 0.0, x: 0.0, z: 2.7, yaw: 0}
+      - {t: 1.2, geste: kniebeugen, anzahl: 10, dauer: 24.0}

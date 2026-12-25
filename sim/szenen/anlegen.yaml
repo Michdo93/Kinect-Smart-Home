@@ -1,0 +1,11 @@
+# Anlegen (Kapitel 22): Michael hält die rechte Hand vier Sekunden ruhig an die Stelle,
+# an der ein neuer Schalter neben der Tür entstehen soll.
+name: Anlegen
+dauer: 8
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.4, rechts: 2.6, tiefe: 5.5, hoehe: 2.6}
+personen:
+  - name: michael
+    keys:
+      - {t: 0.0, x: -0.85, z: 2.90, yaw: 0}
+      - {t: 1.5, geste: hand_an, ziel: [-1.19, 1.28, 2.52], dauer: 5.0}

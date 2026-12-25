@@ -1,0 +1,10 @@
+# TLS für Mosquitto, wenn der Broker über das Netz erreicht wird (Kapitel 19).
+# Nach /etc/mosquitto/conf.d/kinect-tls.conf kopieren; Zertifikate: zertifikate_erzeugen.sh
+listener 8883
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/acl
+cafile   /etc/mosquitto/certs/ca.crt
+certfile /etc/mosquitto/certs/server.crt
+keyfile  /etc/mosquitto/certs/server.key
+tls_version tlsv1.2

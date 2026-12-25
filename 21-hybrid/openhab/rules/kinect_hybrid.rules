@@ -1,0 +1,30 @@
+// ============================================================================
+// Kapitel 21 – Hybrid: Was mehr als ein Ereignis braucht, entscheidet openHAB.
+// Licht und Dimmen schaltet die Kinect selbst (21-hybrid/profile/hybrid.yaml).
+// ============================================================================
+
+val RAUM = "iMultimedia"
+
+// Abends nach 22 Uhr: Wer sich aufs Sofa setzt, bekommt gedimmtes Licht.
+rule "Kinect Hybrid: Hinsetzen am Abend"
+when
+    Item Kinect_Wohnzimmer_Haltung changed to "sitting"
+then
+    if (now.getHour >= 22 && iMultimedia_Hue_Lampen_Schalter.state == ON)
+        iMultimedia_Hue_Lampen_Helligkeit.sendCommand(30)
+end
+
+rule "Kinect Hybrid: Ereignisse über MQTT"
+when
+    Channel "mqtt:topic:mosquitto:kinect_wohnzimmer:event" triggered
+then
+    val musik = RAUM + "_Sonos_Lautsprecher_Steuerung"
+    switch receivedEvent {
+        case "sofa_ecke:hold":                iSzene_Kinoabend.sendCommand(ON)
+        case "wischen:right":                 sendCommand(musik, "NEXT")
+        case "wischen:left":                  sendCommand(musik, "PREVIOUS")
+        case "druecken:push":                 sendCommand(musik, "PAUSE")
+        case "sprache:command=fernseher aus": iMultimedia_Samsung_TV_Power.sendCommand(OFF)
+        case "sprache:command=gute nacht":    iSzene_Gute_Nacht.sendCommand(ON)
+    }
+end

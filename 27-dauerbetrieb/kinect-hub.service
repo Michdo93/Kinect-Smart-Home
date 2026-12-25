@@ -1,0 +1,23 @@
+# Kinect-Hub: Bilder und Ton verteilen (Kapitel 27)
+# Einrichten: sudo bash 19-mqtt/dienst_einrichten.sh hub
+[Unit]
+Description=Kinect-Hub: Bilder und Ton verteilen
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+User=kinect
+SupplementaryGroups=plugdev audio video
+WorkingDirectory=/opt/Kinect-Smart-Home
+Environment=KINECT_CONFIG=/opt/Kinect-Smart-Home/config/config.yaml
+ExecStart=/opt/Kinect-Smart-Home/.venv/bin/python3 15-hub/kinect_hub.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/Kinect-Smart-Home/data
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+# Projektionstisch (Kapitel 24): Arbeitsplatte in 91 cm Höhe, ein Projektor 1,2 m darüber,
+# die Kinect in 1,6 m Höhe um 48° nach unten geneigt. Lea steht gegenüber, tippt auf „Licht“
+# und zieht dann den Helligkeitsregler von rechts nach links.
+name: Projektionstisch
+dauer: 12
+kamera: {hoehe: 1.60, neigung: -48}
+raum: {links: -2.0, rechts: 2.0, tiefe: 3.5, hoehe: 2.6}
+moebel:
+  - {name: tisch, von: [-0.62, 0.0, 0.40], bis: [0.62, 0.91, 1.10], farbe: [70, 70, 75]}
+projektor: {hoehe: 2.11, x: 0.0, z: 0.75, flaeche: [-0.48, 0.45, 0.48, 1.05], tisch_hoehe: 0.91}
+personen:
+  - name: lea
+    groesse: 1.68
+    farbe: [90, 140, 90]
+    ab: 2.0
+    keys:
+      - {t: 2.0,  x: -0.80, z: 1.45, yaw: -60}
+      - {t: 2.6,  x: -0.15, z: 1.22, yaw: 0}
+      - {t: 2.8,  geste: hand_an, ziel: [-0.285, 0.925, 0.836], dauer: 1.0}
+      - {t: 5.6,  x: -0.15, z: 1.22, yaw: 0}
+      - {t: 5.9,  geste: wischen_raum, von: [-0.35, 0.925, 0.96], bis: [0.146, 0.925, 0.96], dauer: 2.3}
+      - {t: 8.2,  x: 0.08, z: 1.22, yaw: 0}
+      - {t: 12.0, x: 0.08, z: 1.22, yaw: 0}

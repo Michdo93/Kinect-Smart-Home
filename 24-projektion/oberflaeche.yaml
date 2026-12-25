@@ -1,0 +1,11 @@
+titel: Wohnzimmer
+verweilen: 0.25           # so lange muss ein Finger liegen (s)
+elemente:
+  - {name: gute_nacht, art: button, rechteck: [100, 460, 320, 110], text: Gute Nacht,
+     item: iSzene_Gute_Nacht, befehl: "ON"}
+  - {name: musik,      art: toggle, rechteck: [480, 460, 320, 110], text: Musik,
+     item: iMultimedia_Webradio_SWR3}
+  - {name: licht,      art: toggle, rechteck: [860, 460, 320, 110], text: Licht,
+     item: iMultimedia_Hue_Lampen_Schalter}
+  - {name: helligkeit, art: slider, rechteck: [100, 630, 1080, 100], text: Helligkeit,
+     item: iMultimedia_Hue_Lampen_Helligkeit}

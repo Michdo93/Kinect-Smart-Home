@@ -1,0 +1,23 @@
+sitemap kinect_mqtt label="Kinect Wohnzimmer" {
+    Frame label="Kinect" {
+        Text   item=Kinect_Wohnzimmer_Personen
+        Text   item=Kinect_Wohnzimmer_Haltung
+        Text   item=iKinect_Letzte_Geste
+        Switch item=Kinect_Wohnzimmer_Tuerschalter
+        Switch item=Kinect_Wohnzimmer_Sofaecke
+    }
+    Frame label="Multimedia-Raum" {
+        Switch  item=iMultimedia_Hue_Lampen_Schalter
+        Slider  item=iMultimedia_Hue_Lampen_Helligkeit
+        Default item=iMultimedia_Sonos_Lautsprecher_Steuerung
+    }
+    Frame label="Morgenroutine" {
+        Text   item=iMorgenroutine_Kniebeugen
+        Switch item=iMorgenroutine_Geschafft
+    }
+    Frame label="Kinect selbst" {
+        Switch    item=iKinect_Pause label="Privatsphäre"
+        Selection item=Kinect_Wohnzimmer_Signal mappings=[ok="OK", deny="Abgelehnt", alarm="Alarm", idle="Ruhe", off="Aus"]
+        Setpoint  item=Kinect_Wohnzimmer_Neigung minValue=-27 maxValue=27 step=3
+    }
+}

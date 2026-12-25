@@ -1,0 +1,15 @@
+# Messplatz: Kinect frontal vor einer Wand in 3 m, davor eine Kiste in 1,5 m,
+# ein schwarzer Bildschirm an der Wand (schluckt das IR-Muster) und ein Stuhl.
+name: Messplatz
+dauer: 10
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.0, rechts: 2.0, tiefe: 3.0, hoehe: 2.5}
+moebel:
+  - {name: kiste,       von: [-0.20, 0.60, 1.45], bis: [0.20, 1.20, 1.85], farbe: [190, 150, 90]}
+  - {name: bock,        von: [-0.15, 0.00, 1.50], bis: [0.15, 0.60, 1.80], farbe: [80, 80, 85]}
+  - {name: bildschirm,  von: [0.70, 0.85, 2.96], bis: [1.60, 1.45, 3.00], farbe: [15, 15, 18], ir: false}
+  - {name: stuhl_lehne, von: [-1.00, 0.45, 2.10], bis: [-0.60, 0.95, 2.15], farbe: [60, 90, 130]}
+  - {name: stuhl_sitz,  von: [-1.00, 0.42, 2.15], bis: [-0.60, 0.47, 2.55], farbe: [60, 90, 130]}
+  - {name: stuhl_bein1, von: [-0.98, 0.00, 2.12], bis: [-0.95, 0.42, 2.15], farbe: [50, 50, 50]}
+  - {name: stuhl_bein2, von: [-0.65, 0.00, 2.12], bis: [-0.62, 0.42, 2.15], farbe: [50, 50, 50]}
+personen: []

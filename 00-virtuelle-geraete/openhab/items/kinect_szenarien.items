@@ -1,0 +1,21 @@
+// Szenen, Morgenroutine und die Kinect selbst (Kapitel 18–25)
+
+Switch iSzene_Gute_Nacht   "Szene Gute Nacht [%s]"   <moon>     ["Switch"]
+Switch iSzene_Kinoabend    "Szene Kinoabend [%s]"    <video>    ["Switch"]
+Switch iSzene_Guten_Morgen "Szene Guten Morgen [%s]" <sun>      ["Switch"]
+
+Group  gMorgenroutine "Morgenroutine" <sun>
+Number iMorgenroutine_Kniebeugen "Kniebeugen heute [%d]" <sun> (gMorgenroutine)
+Number iMorgenroutine_Ziel       "Ziel [%d]"             <sun> (gMorgenroutine)
+Switch iMorgenroutine_Geschafft  "Routine geschafft [%s]" <sun> (gMorgenroutine) ["Switch"]
+Switch iKueche_Kaffeemaschine    "Kaffeemaschine [%s]"   <kitchen> (gKueche) ["Switch"]
+
+Group  gKinect "Kinect" <camera>
+Number iKinect_Personen      "Personen im Bild [%d]"     <man_3>   (gKinect)
+String iKinect_Haltung       "Haltung [%s]"              <man_3>   (gKinect)
+String iKinect_Letzte_Geste  "Letzte Geste [%s]"         <motion>  (gKinect)
+Switch iKinect_Pause         "Kinect pausiert [%s]"      <privacy> (gKinect) ["Switch"]
+Switch iSmartHome_Alarm      "Alarm [%s]"                <siren>   (gSmartHome) ["Switch"]
+
+// eigene Items für Hände (Kapitel 10) und Projektion (Kapitel 24)
+String iMultimedia_Szenenwahl "Szenenwahl [%s]"          <screen>  (gMultimedia)

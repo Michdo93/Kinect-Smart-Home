@@ -1,0 +1,21 @@
+// Kapitel 19 – Mosquitto-Bridge und Kinect-Thing (MQTT-Binding, openHAB 5)
+// Das Passwort ist ein Platzhalter: das echte in der Main UI eintragen, nie ins Repository.
+Bridge mqtt:broker:mosquitto "Mosquitto" [
+    host="localhost", port=1883, secure=false,
+    username="openhab", password="<passwort>", clientID="openhab-kinect"
+] {
+    Thing topic kinect_wohnzimmer "Kinect Wohnzimmer" @ "Multimedia-Raum" [
+        availabilityTopic="kinect/wohnzimmer/status", payloadAvailable="online", payloadNotAvailable="offline"
+    ] {
+        Channels:
+            Type string : event     "Ereignis"        [ stateTopic="kinect/wohnzimmer/event", trigger=true ]
+            Type string : json      "Ereignis (JSON)" [ stateTopic="kinect/wohnzimmer/json", trigger=true ]
+            Type number : personen  "Personen"        [ stateTopic="kinect/wohnzimmer/state/personen" ]
+            Type string : haltung   "Haltung"         [ stateTopic="kinect/wohnzimmer/state/haltung" ]
+            Type switch : tuer_schalter "Türschalter" [ stateTopic="kinect/wohnzimmer/state/tuer_schalter" ]
+            Type switch : sofa_ecke "Sofaecke"        [ stateTopic="kinect/wohnzimmer/state/sofa_ecke" ]
+            Type string : signal    "LED-Signal"      [ commandTopic="kinect/wohnzimmer/set/signal" ]
+            Type number : neigung   "Neigung"         [ commandTopic="kinect/wohnzimmer/set/tilt", min=-27, max=27 ]
+            Type switch : pause     "Pause"           [ commandTopic="kinect/wohnzimmer/set/pause" ]
+    }
+}

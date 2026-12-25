@@ -1,0 +1,62 @@
+// ============================================================================
+// Kapitel 19 – Ansatz A: openHAB entscheidet mit Regeln (Rules DSL, openHAB 5)
+// Nur EINE Sprachvariante (DSL, JS oder Python) gleichzeitig aktivieren!
+// Braucht das Add-on „JSONPath Transformation“ für die Dimmregel.
+// ============================================================================
+
+val RAUM = "iMultimedia"
+
+rule "Kinect Wohnzimmer: Ereignisse"
+when
+    Channel "mqtt:topic:mosquitto:kinect_wohnzimmer:event" triggered
+then
+    val ev = receivedEvent
+    val licht = RAUM + "_Hue_Lampen_Schalter"
+    val musik = RAUM + "_Sonos_Lautsprecher_Steuerung"
+    val laut  = RAUM + "_Sonos_Lautsprecher_Lautstaerke"
+
+    switch ev {
+        case "tuer_schalter:enter",
+        case "klatschen:double": {
+            iMultimedia_Hue_Lampen_Schalter.sendCommand(if (iMultimedia_Hue_Lampen_Schalter.state == ON) OFF else ON)
+            Kinect_Wohnzimmer_Signal.sendCommand("ok")
+        }
+        case "sofa_ecke:hold":                iSzene_Kinoabend.sendCommand(ON)
+        case "wischen:right":                 sendCommand(musik, "NEXT")
+        case "wischen:left":                  sendCommand(musik, "PREVIOUS")
+        case "kreis:cw":                      sendCommand(laut, "INCREASE")
+        case "kreis:ccw":                     sendCommand(laut, "DECREASE")
+        case "druecken:push":                 sendCommand(musik, "PAUSE")
+        case "sprache:command=licht an":      sendCommand(licht, "ON")
+        case "sprache:command=licht aus":     sendCommand(licht, "OFF")
+        case "sprache:command=fernseher aus": iMultimedia_Samsung_TV_Power.sendCommand(OFF)
+        case "sprache:command=gute nacht":    iSzene_Gute_Nacht.sendCommand(ON)
+    }
+end
+
+rule "Kinect Wohnzimmer: Dimmen"
+when
+    Channel "mqtt:topic:mosquitto:kinect_wohnzimmer:json" triggered
+then
+    val json = receivedEvent
+    if (transform("JSONPATH", "$.name", json) != "dimmen") return;
+    val art = transform("JSONPATH", "$.kind", json)
+    if (art == "level" || art == "end")
+        iMultimedia_Hue_Lampen_Helligkeit.sendCommand(transform("JSONPATH", "$.value", json))
+    if (art == "start") Kinect_Wohnzimmer_Signal.sendCommand("active")
+    if (art == "end")   Kinect_Wohnzimmer_Signal.sendCommand("idle")
+end
+
+rule "Kinect Wohnzimmer: Alarm an die LED"
+when
+    Item iSmartHome_Alarm changed
+then
+    Kinect_Wohnzimmer_Signal.sendCommand(if (iSmartHome_Alarm.state == ON) "alarm" else "idle")
+end
+
+rule "Kinect Wohnzimmer: Privatsphäre"
+when
+    Item iKinect_Pause changed
+then
+    Kinect_Wohnzimmer_Pause.sendCommand(if (iKinect_Pause.state == ON) ON else OFF)
+end

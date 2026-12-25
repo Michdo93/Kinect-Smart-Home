@@ -1,0 +1,25 @@
+# Kinect-Fernbedienung: Ereignisse an die REST-API (Ansatz B) (Kapitel 27)
+# Einrichten: sudo bash 19-mqtt/dienst_einrichten.sh fernbedienung
+[Unit]
+Description=Kinect-Fernbedienung: Ereignisse an die REST-API (Ansatz B)
+After=network-online.target mosquitto.service
+Wants=network-online.target
+# beide öffnen die Kinect – es sei denn, beide lesen vom Hub
+Conflicts=kinect-gateway.service
+
+[Service]
+User=kinect
+SupplementaryGroups=plugdev audio video
+WorkingDirectory=/opt/Kinect-Smart-Home
+Environment=KINECT_CONFIG=/opt/Kinect-Smart-Home/config/config.yaml
+ExecStart=/opt/Kinect-Smart-Home/.venv/bin/python3 20-rest/kinect_fernbedienung.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/Kinect-Smart-Home/data
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

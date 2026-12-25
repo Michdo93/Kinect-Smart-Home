@@ -1,0 +1,80 @@
+# Konfiguration für alle Programme des Buchs „Smart Home & Kinect“.
+# Kopieren:  cp config/config.example.yaml config/config.yaml && chmod 600 config/config.yaml
+# config/config.yaml steht in .gitignore – dort kommen MQTT-Passwort und openHAB-Token hinein.
+
+kinect:
+  name: wohnzimmer            # Teil aller MQTT-Topics: kinect/<name>/...
+  index: 0                    # welche Kinect, falls mehrere stecken
+  registriert: true           # Tiefe pixelgenau auf dem Farbbild (DEPTH_REGISTERED)
+
+raum:                         # Lage der Kinect (Kapitel 7)
+  datei: data/raum.yaml       # von raum_kalibrieren.py; fehlt sie, gelten die Werte darunter
+  hoehe: 1.0                  # m über dem Boden
+  neigung: 0.0                # Grad, negativ = nach unten
+
+skelett:                      # Kapitel 9
+  model: models/pose_landmarker_lite.task
+  num_poses: 1                # mehr Personen kosten Rechenzeit
+  alle_n_bilder: 2            # nur jedes 2. Bild auswerten
+  min_cutoff: 1.5             # One-Euro-Filter: Glättung in Ruhe (Hz)
+  beta: 0.3                   # ... wie schnell er bei Bewegung aufmacht
+
+haltung: {aktiv: true}        # steht, sitzt, hockt, liegt (Kapitel 10)
+
+gesten:                       # Kapitel 10 und 23
+  aktiv: [wischen, druecken, kreis, dimmen]
+  hand: right
+  wischen_vertikal: false
+
+dtw:                          # eigene Gesten (Kapitel 10 und 23)
+  ordner: data/gesten
+  gesten: []                  # z. B. [winken]
+  max_abstand: 0.08
+
+haende:                       # Finger und Pinch (Kapitel 10)
+  aktiv: false
+  model: models/hand_landmarker.task
+  gespiegelt: false
+
+hotspots:                     # unsichtbare Schalter (Kapitel 22)
+  - {name: tuer_schalter, mitte: [-1.20, 1.25, 2.60], groesse: 0.25, min_punkte: 60}
+  # - {name: sofa_ecke, mitte: [1.05, 0.80, 3.65], groesse: 0.25, min_punkte: 40, halten: 1.0}
+
+uebungen:                     # Kapitel 25
+  aktiv: []                   # z. B. [kniebeuge]
+  ziel: 10
+
+audio:                        # Kapitel 11–13
+  aktiv: false
+  geraet: Kinect              # Teil des ALSA-Namens
+  mic_x: [-0.113, 0.036, 0.076, 0.113]   # Lage je ALSA-Kanal (m), am eigenen Gerät prüfen
+  klatschen: true
+  laut_db: null               # z. B. -25: laut:start/end melden
+  richtung: true
+  sprache:
+    modell: models/vosk-model-small-de-0.15
+    befehle: ["licht an", "licht aus", "fernseher an", "fernseher aus", "gute nacht"]
+    weckwort: null            # z. B. computer
+
+hub:                          # Kapitel 15–17
+  adresse: tcp://127.0.0.1:5555     # nur lokal; im Netz: tcp://0.0.0.0:5555 + Firewall
+  kodierung: {depth: raw, video: raw}   # im Netz: {depth: zlib, video: jpeg} (Kapitel 17)
+  shm: true                          # zusätzlich Shared Memory für lokale Clients
+
+mqtt:                         # Ansatz A (Kapitel 19)
+  host: localhost
+  port: 1883
+  benutzer: kinect-wohnzimmer
+  passwort: "<passwort>"
+  base_topic: kinect
+  tls: false
+
+openhab:                      # Ansatz B (Kapitel 20)
+  url: http://openhab.local:8080
+  token: ""                   # API-Token (Main UI -> Profil -> API-Tokens) oder OPENHAB_TOKEN
+
+profile: 20-rest/profile/wohnzimmer.yaml
+
+projektion:                   # Kapitel 24
+  fenster_x: 0                # x-Position des Projektor-Ausgangs (Breite des ersten Bildschirms)
+  touch_max: 40               # mm über der Fläche, bis zu denen es eine Berührung ist

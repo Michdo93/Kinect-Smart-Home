@@ -1,0 +1,19 @@
+kinect: {name: wohnzimmer}
+skelett: {alle_n_bilder: 1}
+hotspots:
+  - {name: tuer_schalter, mitte: [-1.20, 1.25, 2.60], groesse: 0.25, min_punkte: 40}
+  - {name: sofa_ecke,     mitte: [1.05, 0.80, 3.65],  groesse: 0.25, min_punkte: 40, halten: 1.0}
+gesten:
+  aktiv: [wischen, druecken, kreis, dimmen]
+  hand: right
+haltung: {aktiv: true}
+audio:
+  aktiv: true
+  klatschen: true
+  laut_db: null
+  richtung: true
+  sprache:
+    befehle: ["licht an", "licht aus", "fernseher an", "fernseher aus", "gute nacht"]
+mqtt: {host: localhost, port: 1883, base_topic: kinect}
+openhab: {url: "http://127.0.0.1:8080"}
+profile: 20-rest/profile/wohnzimmer.yaml

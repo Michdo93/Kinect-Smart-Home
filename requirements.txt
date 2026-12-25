@@ -1,0 +1,9 @@
+numpy>=1.26
+opencv-python-headless>=4.9
+PyYAML>=6.0
+pyzmq>=25
+paho-mqtt>=2.0
+python-openhab-rest-client>=21.4.1
+mediapipe>=0.10.14 ; platform_machine != "armv7l"
+sounddevice>=0.4
+vosk>=0.3.45

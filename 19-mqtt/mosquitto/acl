@@ -1,0 +1,10 @@
+user kinect-wohnzimmer
+topic write kinect/wohnzimmer/status
+topic write kinect/wohnzimmer/event
+topic write kinect/wohnzimmer/json
+topic write kinect/wohnzimmer/state/#
+topic read  kinect/wohnzimmer/set/#
+
+user openhab
+topic read  kinect/#
+topic write kinect/+/set/#

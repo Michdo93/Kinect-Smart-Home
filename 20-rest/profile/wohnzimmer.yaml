@@ -1,0 +1,32 @@
+# Ereignisprofil Wohnzimmer (Kapitel 20): was ein Kinect-Ereignis in openHAB bewirkt.
+# Der Raum steht als Variable an einer Stelle: {raum} -> iMultimedia
+name: Wohnzimmer
+variables:
+  raum: iMultimedia
+actions:
+  "tuer_schalter:enter":
+    - {toggle: "{raum}_Hue_Lampen_Schalter"}
+    - {feedback: ok}
+  "sofa_ecke:hold":          {command: iSzene_Kinoabend, value: "ON"}
+  "klatschen:double":
+    - {toggle: "{raum}_Hue_Lampen_Schalter"}
+    - {feedback: ok}
+  "wischen:right":           {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: NEXT}
+  "kreis:cw":                {command: "{raum}_Sonos_Lautsprecher_Lautstaerke", value: INCREASE}
+  "dimmen:start":            {feedback: active}
+  "dimmen:level":            {command: "{raum}_Hue_Lampen_Helligkeit", value: "{value}"}
+  "dimmen:end":
+    - {command: "{raum}_Hue_Lampen_Helligkeit", value: "{value}"}
+    - {feedback: idle}
+  "wischen:*":               {update: iKinect_Letzte_Geste, value: "{name}:{kind}"}
+  "haltung:*":               {update: iKinect_Haltung, value: "{kind}"}
+  "personen:count":          {update: iKinect_Personen, value: "{value}"}
+  "sprache:command=fernseher aus": {command: "{raum}_Samsung_TV_Power", value: "OFF"}
+  "sprache:command=gute nacht":    {command: iSzene_Gute_Nacht, value: "ON"}
+  "wischen:left":            {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: PREVIOUS}
+  "kreis:ccw":               {command: "{raum}_Sonos_Lautsprecher_Lautstaerke", value: DECREASE}
+  "druecken:push":           {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: PAUSE}
+  "sprache:command=licht an":  {command: "{raum}_Hue_Lampen_Schalter", value: "ON"}
+  "sprache:command=licht aus": {command: "{raum}_Hue_Lampen_Schalter", value: "OFF"}
+watch:
+  iSmartHome_Alarm: {"ON": alarm, "OFF": idle}

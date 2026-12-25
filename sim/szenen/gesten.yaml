@@ -1,0 +1,19 @@
+# Gesten: dreimal Winken (soll nichts auslösen), ein Kreis, ein Wischen und am Ende
+# eine echte Dimmgeste (Hand hoch, halten, langsam auf Brusthöhe senken, fallen lassen).
+name: Gesten
+dauer: 20
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.4, rechts: 2.6, tiefe: 5.5, hoehe: 2.6}
+moebel:
+  - {name: sofa,      von: [0.9, 0.0, 3.4], bis: [2.5, 0.45, 4.3], farbe: [120, 70, 60]}
+  - {name: sofalehne, von: [0.9, 0.45, 4.0], bis: [2.5, 0.85, 4.3], farbe: [110, 64, 55]}
+personen:
+  - name: michael
+    keys:
+      - {t: 0.0, x: -0.3, z: 2.6, yaw: 0}
+      - {t: 1.2, geste: winken, dauer: 2.0}
+      - {t: 4.4, geste: winken, dauer: 2.4}
+      - {t: 7.2, geste: kreis, dauer: 2.0}
+      - {t: 10.2, geste: wischen_aussen, dauer: 1.2}
+      - {t: 13.0, geste: winken, dauer: 1.6}
+      - {t: 15.2, geste: dimmen, ziel: 80, dauer: 3.4}

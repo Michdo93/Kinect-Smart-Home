@@ -1,0 +1,29 @@
+sitemap kinect label="Smart Home & Kinect" {
+    Frame label="Kinect" {
+        Text   item=iKinect_Personen
+        Text   item=iKinect_Haltung
+        Text   item=iKinect_Letzte_Geste
+        Switch item=iKinect_Pause
+        Switch item=iSmartHome_Alarm
+    }
+    Frame label="Multimedia-Raum" {
+        Switch  item=iMultimedia_Hue_Lampen_Schalter
+        Slider  item=iMultimedia_Hue_Lampen_Helligkeit
+        Default item=iMultimedia_Sonos_Lautsprecher_Steuerung
+        Slider  item=iMultimedia_Sonos_Lautsprecher_Lautstaerke
+        Switch  item=iMultimedia_Samsung_TV_Power
+        Switch  item=iMultimedia_Webradio_SWR3
+        Text    item=iMultimedia_Szenenwahl
+    }
+    Frame label="Szenen" {
+        Switch item=iSzene_Gute_Nacht
+        Switch item=iSzene_Kinoabend
+        Switch item=iSzene_Guten_Morgen
+    }
+    Frame label="Morgenroutine" {
+        Text   item=iMorgenroutine_Kniebeugen
+        Setpoint item=iMorgenroutine_Ziel minValue=1 maxValue=50 step=1
+        Switch item=iMorgenroutine_Geschafft
+        Switch item=iKueche_Kaffeemaschine
+    }
+}

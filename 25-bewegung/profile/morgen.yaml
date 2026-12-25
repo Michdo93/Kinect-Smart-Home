@@ -1,0 +1,7 @@
+name: Morgenroutine
+actions:
+  "kniebeuge:count":   {update: iMorgenroutine_Kniebeugen, value: "{value}"}
+  "kniebeuge:done":
+    - {command: iMorgenroutine_Geschafft, value: "ON"}
+    - {feedback: ok}
+  "kniebeuge:reset":   {update: iMorgenroutine_Kniebeugen, value: "0"}

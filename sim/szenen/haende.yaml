@@ -1,0 +1,22 @@
+# Hände: Lea hebt die rechte Hand neben die Schulter und zeigt nacheinander offene Hand,
+# Faust, einen, zwei und drei Finger und zweimal einen Pinch.
+name: Hände
+dauer: 17
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.0, rechts: 2.0, tiefe: 4.0, hoehe: 2.5}
+personen:
+  - name: lea
+    groesse: 1.68
+    farbe: [90, 140, 90]
+    keys:
+      - {t: 0.0, x: 0.0, z: 1.85, yaw: 0}
+      - {t: 0.0, finger: offen}
+      - {t: 0.4, geste: hand_zeigen, dauer: 16.2}
+      - {t: 3.0, finger: faust}
+      - {t: 5.0, finger: eins}
+      - {t: 7.0, finger: zwei}
+      - {t: 9.0, finger: drei}
+      - {t: 10.8, finger: pinch}
+      - {t: 12.3, finger: offen}
+      - {t: 13.8, finger: pinch}
+      - {t: 15.3, finger: offen}

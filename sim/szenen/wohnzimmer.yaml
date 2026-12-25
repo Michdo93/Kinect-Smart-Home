@@ -1,0 +1,24 @@
+# Wohnzimmer: Michael kommt herein, hebt die Hand, wischt, kreist und setzt sich aufs Sofa.
+# Koordinaten in Metern, Raumkoordinaten (x rechts, y oben, z vorn; Boden unter der Kinect).
+name: Wohnzimmer
+dauer: 14
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.4, rechts: 2.6, tiefe: 5.5, hoehe: 2.6}
+moebel:
+  - {name: sofa,      von: [0.9, 0.0, 3.4], bis: [2.5, 0.45, 4.3], farbe: [120, 70, 60]}
+  - {name: fernseher, von: [-2.38, 0.9, 2.2], bis: [-2.33, 1.6, 3.4], farbe: [20, 20, 25], ir: false}
+  - {name: sofalehne, von: [0.9, 0.45, 4.0], bis: [2.5, 0.85, 4.3], farbe: [110, 64, 55]}
+  - {name: lowboard,  von: [-2.4, 0.0, 2.1], bis: [-1.95, 0.5, 3.5], farbe: [90, 75, 60]}
+  - {name: regal,     von: [-2.3, 0.0, 5.15], bis: [-1.2, 1.9, 5.5], farbe: [170, 140, 100]}
+  - {name: couchtisch, von: [0.6, 0.0, 2.55], bis: [1.4, 0.42, 3.05], farbe: [140, 110, 80]}
+personen:
+  - name: michael
+    keys:
+      - {t: 0.0, x: -1.9, z: 4.2, yaw: -90}
+      - {t: 3.0, x: -0.4, z: 2.8, yaw: 0}
+      - {t: 4.0, geste: hand_hoch, dauer: 2.0}
+      - {t: 6.5, geste: wischen_aussen, dauer: 1.2}
+      - {t: 8.0, geste: kreis, dauer: 1.6}
+      - {t: 10.0, x: -0.4, z: 2.8, yaw: 0}
+      - {t: 11.5, x: 1.5, z: 3.7, yaw: 0}
+      - {t: 11.6, haltung: sit}

@@ -1,0 +1,19 @@
+# Hybrid (Kapitel 21): nur was schnell gehen muss, schaltet die Kinect selbst.
+# Alles andere geht über MQTT an openHAB und wird dort mit Regeln entschieden.
+name: Hybrid Wohnzimmer
+variables:
+  raum: iMultimedia
+actions:
+  "tuer_schalter:enter":
+    - {toggle: "{raum}_Hue_Lampen_Schalter"}
+    - {feedback: ok}
+  "klatschen:double":
+    - {toggle: "{raum}_Hue_Lampen_Schalter"}
+    - {feedback: ok}
+  "dimmen:start":            {feedback: active}
+  "dimmen:level":            {command: "{raum}_Hue_Lampen_Helligkeit", value: "{value}"}
+  "dimmen:end":
+    - {command: "{raum}_Hue_Lampen_Helligkeit", value: "{value}"}
+    - {feedback: idle}
+watch:
+  iSmartHome_Alarm: {"ON": alarm, "OFF": idle}

@@ -1,0 +1,30 @@
+// ============================================================================
+// Kapitel 25 – Morgenroutine: Was „geschafft“ bedeutet, entscheidet openHAB
+// ============================================================================
+
+rule "Morgenroutine: geschafft"
+when
+    Item iMorgenroutine_Geschafft changed to ON
+then
+    if (now.getHour >= 5 && now.getHour < 10) {
+        iKueche_Kaffeemaschine.sendCommand(ON)          // Belohnung, keine Bedingung
+        iSzene_Guten_Morgen.sendCommand(ON)
+    }
+end
+
+rule "Morgenroutine: Ziel erreicht"
+when
+    Item iMorgenroutine_Kniebeugen changed
+then
+    val n = (iMorgenroutine_Kniebeugen.state as Number).intValue
+    val ziel = if (iMorgenroutine_Ziel.state instanceof Number) (iMorgenroutine_Ziel.state as Number).intValue else 10
+    if (n >= ziel && iMorgenroutine_Geschafft.state != ON) iMorgenroutine_Geschafft.sendCommand(ON)
+end
+
+rule "Morgenroutine: neuer Tag"
+when
+    Time cron "0 0 4 * * ?"
+then
+    iMorgenroutine_Kniebeugen.postUpdate(0)
+    iMorgenroutine_Geschafft.postUpdate(OFF)
+end

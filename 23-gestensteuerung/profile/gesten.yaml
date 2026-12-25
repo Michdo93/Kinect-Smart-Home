@@ -1,0 +1,17 @@
+# Gestensteuerung (Kapitel 23): Musik und Licht mit eingebauten und eigenen Gesten
+name: Gesten Wohnzimmer
+variables:
+  raum: iMultimedia
+actions:
+  "winken:erkannt":
+    - {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: PLAY}
+    - {feedback: ok}
+  "kreis:erkannt":   {command: "{raum}_Sonos_Lautsprecher_Lautstaerke", value: INCREASE}
+  "*:erkannt":       {update: iKinect_Letzte_Geste, value: "{name}"}
+  "wischen:right":   {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: NEXT}
+  "wischen:left":    {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: PREVIOUS}
+  "druecken:push":   {command: "{raum}_Sonos_Lautsprecher_Steuerung", value: PAUSE}
+  "dimmen:start":    {feedback: active}
+  "dimmen:end":
+    - {command: "{raum}_Hue_Lampen_Helligkeit", value: "{value}"}
+    - {feedback: idle}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinectsmarthome"
+version = "2.0.0"
+description = "Begleitbibliothek zum Buch \"Smart Home & Kinect\""
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Michael Christian Dörflinger"}]
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9", "PyYAML>=6"]
+
+[tool.setuptools.packages.find]
+include = ["kinectsmarthome*"]

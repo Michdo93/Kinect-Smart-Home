@@ -1,0 +1,25 @@
+# Kinect-Gateway: Ereignisse an MQTT (Ansatz A) (Kapitel 27)
+# Einrichten: sudo bash 19-mqtt/dienst_einrichten.sh gateway
+[Unit]
+Description=Kinect-Gateway: Ereignisse an MQTT (Ansatz A)
+After=network-online.target mosquitto.service
+Wants=network-online.target
+# beide öffnen die Kinect – es sei denn, beide lesen vom Hub
+Conflicts=kinect-fernbedienung.service
+
+[Service]
+User=kinect
+SupplementaryGroups=plugdev audio video
+WorkingDirectory=/opt/Kinect-Smart-Home
+Environment=KINECT_CONFIG=/opt/Kinect-Smart-Home/config/config.yaml
+ExecStart=/opt/Kinect-Smart-Home/.venv/bin/python3 19-mqtt/kinect_gateway.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/Kinect-Smart-Home/data
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

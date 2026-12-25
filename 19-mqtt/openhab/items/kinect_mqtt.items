@@ -1,0 +1,9 @@
+// Kapitel 19 – Items für die Kanäle des Kinect-Things
+Group  gKinectWohnzimmer "Kinect Wohnzimmer" <camera> (gKinect)
+Number Kinect_Wohnzimmer_Personen "Personen [%d]" <man_3> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:personen" }
+String Kinect_Wohnzimmer_Haltung  "Haltung [MAP(haltung.map):%s]" <man_3> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:haltung" }
+Switch Kinect_Wohnzimmer_Tuerschalter "Türschalter [%s]" <switch> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:tuer_schalter" }
+Switch Kinect_Wohnzimmer_Sofaecke "Sofaecke [%s]" <switch> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:sofa_ecke" }
+String Kinect_Wohnzimmer_Signal   "LED-Signal [%s]" <light> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:signal" }
+Number Kinect_Wohnzimmer_Neigung  "Neigung [%d °]" <niveau> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:neigung" }
+Switch Kinect_Wohnzimmer_Pause    "Privatsphäre [%s]" <privacy> (gKinectWohnzimmer) { channel="mqtt:topic:mosquitto:kinect_wohnzimmer:pause" }

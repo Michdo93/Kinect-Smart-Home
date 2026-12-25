@@ -1,0 +1,16 @@
+# Theremin (Kapitel 26): zwei Sekunden ruhig stehen (die Antenne wird gesetzt), dann die
+# linke Hand heben (lauter), die rechte zur Antenne bis zum höchsten Ton führen, auf halben
+# Weg zurückziehen und am Ende die linke Hand senken.
+name: Theremin
+dauer: 12
+kamera: {hoehe: 1.00, neigung: 0}
+raum: {links: -2.4, rechts: 2.6, tiefe: 5.5, hoehe: 2.6}
+personen:
+  - name: michael
+    keys:
+      - {t: 0.0, x: 0.02, z: 2.42, yaw: 0}
+      - {t: 1.4, geste: hand_weg, hand: left, dauer: 9.4,
+         punkte: [[0.0, 0.33, 1.38, 2.22], [9.4, 0.33, 1.38, 2.22]]}
+      - {t: 3.0, geste: hand_weg, dauer: 9.0,
+         punkte: [[0.0, -0.40, 1.15, 2.32], [3.0, -0.58, 1.40, 2.15], [4.5, -0.58, 1.40, 2.15],
+                  [6.0, -0.44, 1.30, 2.36], [9.0, -0.44, 1.30, 2.36]]}

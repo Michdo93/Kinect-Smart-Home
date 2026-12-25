@@ -1,0 +1,8 @@
+gesten:
+  aktiv: [wischen, druecken, dimmen]     # kreis kommt hier als eigene Geste (DTW)
+  hand: right
+dtw:
+  ordner: sim/gesten
+  gesten: [winken, kreis]
+  max_abstand: 0.08
+profile: 23-gestensteuerung/profile/gesten.yaml
